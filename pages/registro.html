@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Registro — Teatro Elegante</title>
+  <meta name="description"
+    content="Creá tu cuenta para comprar entradas más rápido y recibir novedades de nuestra programación.">
+  <link rel="canonical" href="./registro.html" />
+  <link rel="stylesheet" href="../css/style.css?v=1" />
+  <link rel="stylesheet" href="../css/registro.css?v=1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500&family=Playfair+Display:wght@700&display=swap"
+    rel="stylesheet">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2LDMZM5E3T"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'G-2LDMZM5E3T');
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <!-- NAV (igual que el resto del sitio) -->
+  <nav class="navigation" id="mainNavigation" role="navigation" aria-label="Navegación principal">
+    <div class="navigation__container">
+      <a href="../index.html" class="navigation__logo" aria-label="Teatro Elegante - Inicio">
+        <svg class="navigation__logo-icon" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"
+          aria-hidden="true" focusable="false">
+          <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Zm11-4v2m0 10v2m0-8v2" />
+        </svg>
+        <span class="navigation__logo-text">Teatro Elegante</span>
+      </a>
+
+      <button class="navigation__toggle" id="navigationToggle" aria-label="Abrir menú de navegación"
+        aria-expanded="false" aria-controls="navigationMenu">
+        <svg class="navigation__toggle-icon navigation__toggle-icon--open" xmlns="http://www.w3.org/2000/svg" width="24"
+          height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M4 5h16M4 12h16M4 19h16" />
+        </svg>
+        <svg class="navigation__toggle-icon navigation__toggle-icon--close" xmlns="http://www.w3.org/2000/svg"
+          width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div class="navigation__menu" id="navigationMenu">
+        <ul class="navigation__list">
+          <li class="navigation__item"><a href="cartelera.html" class="navigation__link"
+              data-track="nav-cartelera">Cartelera<span class="navigation__link-line"></span></a></li>
+          <li class="navigation__item"><a href="salas.html" class="navigation__link" data-track="nav-salas">Salas del
+              Teatro<span class="navigation__link-line"></span></a></li>
+          <li class="navigation__item"><a href="registro.html" class="navigation__link"
+              data-track="nav-registro">Registro<span class="navigation__link-line"></span></a></li>
+          <li class="navigation__item navigation__item--cta">
+            <a href="compra.html" class="btn btn-primary navigation__cta" data-track="nav-comprar">Comprar Entradas</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main">
+    <header class="page-hero">
+      <div class="page-hero__inner">
+        <h1 class="page-title">Crear cuenta</h1>
+        <p class="page-subtitle">Registrate para agilizar tus compras y recibir novedades.</p>
+      </div>
+    </header>
+    <div id="loginNotice" class="alert-bar" role="status" aria-live="polite" hidden>
+      <div class="alert-bar__inner">
+        <span class="alert-bar__text">Para comprar una entrada, primero debés registrarte.</span>
+        <button type="button" class="alert-bar__close" aria-label="Cerrar aviso">×</button>
+      </div>
+    </div>
+
+    <section class="register-section" aria-labelledby="register-title">
+      <div class="register__inner">
+        <h2 id="register-title" class="visually-hidden">Formulario de registro</h2>
+
+        <form id="registerForm" class="form" novalidate>
+          <!-- zona de mensajes accesibles -->
+          <div class="form__messages" aria-live="polite" aria-atomic="true"></div>
+
+          <div class="form__grid">
+            <div class="field">
+              <label for="name" class="field__label">Nombre y Apellido</label>
+              <input id="name" name="name" type="text" class="field__control" autocomplete="name" required
+                maxlength="80" data-track="reg-name" />
+              <p class="field__hint">Como figura en tu documento.</p>
+              <p class="field__error" id="err-name"></p>
+            </div>
+
+            <div class="field">
+              <label for="email" class="field__label">Email</label>
+              <input id="email" name="email" type="email" class="field__control" autocomplete="email" required
+                inputmode="email" data-track="reg-email" />
+              <p class="field__hint">Te enviaremos la confirmación de compra.</p>
+              <p class="field__error" id="err-email"></p>
+            </div>
+
+            <div class="field field--password">
+              <label for="password" class="field__label">Contraseña</label>
+              <div class="password-wrap">
+                <input id="password" name="password" type="password" class="field__control" required minlength="8"
+                  autocomplete="new-password" data-track="reg-password" aria-describedby="pwd-rules pwd-meter" />
+                <button type="button" class="btn btn-outline btn-sm pwd-toggle" aria-pressed="false"
+                  aria-label="Mostrar contraseña">Mostrar</button>
+              </div>
+              <p id="pwd-rules" class="field__hint">Mínimo 8 caracteres, incluir letra y número.</p>
+              <meter id="pwd-meter" class="pwd-meter" min="0" max="4" low="2" high="3" optimum="4" value="0"></meter>
+              <p class="field__error" id="err-password"></p>
+            </div>
+
+            <div class="field">
+              <label for="password2" class="field__label">Confirmar contraseña</label>
+              <input id="password2" name="password2" type="password" class="field__control" required
+                autocomplete="new-password" data-track="reg-password2" />
+              <p class="field__error" id="err-password2"></p>
+            </div>
+
+            <div class="field">
+              <label for="phone" class="field__label">Teléfono (opcional)</label>
+              <input id="phone" name="phone" type="tel" class="field__control" autocomplete="tel" inputmode="tel"
+                placeholder="+34 600 000 000" data-track="reg-phone" />
+              <p class="field__hint">Para avisos de última hora.</p>
+              <p class="field__error" id="err-phone"></p>
+            </div>
+
+            <div class="field">
+              <label for="country" class="field__label">País</label>
+              <select id="country" name="country" class="field__control" required data-track="reg-country">
+                <option value="">Seleccioná…</option>
+                <option>Argentina</option>
+                <option>Chile</option>
+                <option>España</option>
+                <option>México</option>
+                <option>Uruguay</option>
+                <option>Otro</option>
+              </select>
+              <p class="field__error" id="err-country"></p>
+            </div>
+
+            <fieldset class="field field--stack">
+              <legend class="field__label">Preferencias (opcional)</legend>
+              <div class="checks">
+                <label class="check"><input type="checkbox" name="genres" value="drama" /> Drama</label>
+                <label class="check"><input type="checkbox" name="genres" value="comedia" /> Comedia</label>
+                <label class="check"><input type="checkbox" name="genres" value="familiar" /> Familiar</label>
+                <label class="check"><input type="checkbox" name="genres" value="musical" /> Musical</label>
+              </div>
+            </fieldset>
+
+            <fieldset class="field field--stack">
+              <legend class="field__label">Necesidades de accesibilidad (opcional)</legend>
+              <div class="checks">
+                <label class="check"><input type="checkbox" name="access" value="pmr" /> Plaza PMR</label>
+                <label class="check"><input type="checkbox" name="access" value="aro" /> Aro magnético</label>
+                <label class="check"><input type="checkbox" name="access" value="int" /> Intérprete de señas</label>
+              </div>
+            </fieldset>
+
+            <div class="field field--stack">
+              <label class="check">
+                <input type="checkbox" id="news" name="news" /> Quiero recibir novedades y promociones.
+              </label>
+              <label class="check">
+                <input type="checkbox" id="terms" name="terms" required /> Acepto los <a href="#" class="link">Términos
+                  y Condiciones</a>.
+              </label>
+              <p class="field__error" id="err-terms"></p>
+            </div>
+          </div>
+
+          <div class="form__actions">
+            <button type="submit" class="btn btn-primary" data-track="register-submit" disabled>Crear cuenta</button>
+          </div>
+
+          <!-- resultado simulado -->
+          <div class="form__result" id="registerResult" hidden role="alert"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer id="footer-main" class="footer-section">
+    <!-- … pega tu footer del index … -->
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script>
+    // Registro: validación frontend + envío simulado
+    (function () {
+      const form = document.getElementById('registerForm');
+      if (!form) return;
+      const usp = new URLSearchParams(location.search);
+      const loginNotice = document.getElementById('loginNotice');
+      const returnTo = usp.get('return') ? decodeURIComponent(usp.get('return')) : 'compra.html';
+
+      if (usp.get('reason') === 'must_login') {
+        loginNotice.hidden = false;
+        loginNotice.querySelector('.alert-bar__close')?.addEventListener('click', () => {
+          loginNotice.hidden = true;
+        });
+      }
+      const els = {
+        name: form.name, email: form.email, password: form.password, password2: form.password2,
+        phone: form.phone, country: form.country, terms: form.terms, news: form.news
+      };
+      const btnSubmit = form.querySelector('button[type="submit"]');
+      const msgBox = form.querySelector('.form__messages');
+      const result = document.getElementById('registerResult');
+      const pwdToggle = form.querySelector('.pwd-toggle');
+      const pwdMeter = document.getElementById('pwd-meter');
+
+      // Helpers
+      const setError = (input, msgId, message) => {
+        input.setAttribute('aria-invalid', 'true');
+        const el = document.getElementById(msgId);
+        if (el) el.textContent = message || '';
+      };
+      const clearError = (input, msgId) => {
+        input.removeAttribute('aria-invalid');
+        const el = document.getElementById(msgId);
+        if (el) el.textContent = '';
+      };
+      const emailRx = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/i;
+      const phoneRx = /^[\d+()\s-]{6,}$/;
+
+      function strengthVal(pwd) {
+        let s = 0;
+        if (pwd.length >= 8) s++;
+        if (/[A-ZÁÉÍÓÚÑ]/.test(pwd)) s++;
+        if (/[a-záéíóúñ]/.test(pwd)) s++;
+        if (/\d/.test(pwd) || /[^A-Za-z0-9]/.test(pwd)) s++;
+        return Math.min(s, 4);
+      }
+
+      function validate() {
+        let ok = true;
+        // nombre
+        if (!els.name.value.trim()) {
+          ok = false; setError(els.name, 'err-name', 'Ingresá tu nombre.');
+        } else { clearError(els.name, 'err-name'); }
+
+        // email
+        if (!emailRx.test(els.email.value.trim())) {
+          ok = false; setError(els.email, 'err-email', 'Ingresá un email válido.');
+        } else { clearError(els.email, 'err-email'); }
+
+        // password
+        const pwd = els.password.value;
+        const val = strengthVal(pwd);
+        if (pwdMeter) pwdMeter.value = val;
+        if (pwd.length < 8 || !/\d/.test(pwd) || !/[A-Za-zÁÉÍÓÚáéíóúÑñ]/.test(pwd)) {
+          ok = false; setError(els.password, 'err-password', 'La contraseña debe tener 8+ caracteres, incluir letra y número.');
+        } else { clearError(els.password, 'err-password'); }
+
+        // confirmación
+        if (els.password2.value !== pwd) {
+          ok = false; setError(els.password2, 'err-password2', 'Las contraseñas no coinciden.');
+        } else { clearError(els.password2, 'err-password2'); }
+
+        // país
+        if (!els.country.value) {
+          ok = false; setError(els.country, 'err-country', 'Seleccioná un país.');
+        } else { clearError(els.country, 'err-country'); }
+
+        // teléfono opcional
+        if (els.phone.value && !phoneRx.test(els.phone.value)) {
+          ok = false; setError(els.phone, 'err-phone', 'Ingresá un teléfono válido.');
+        } else { clearError(els.phone, 'err-phone'); }
+
+        // términos
+        if (!els.terms.checked) {
+          ok = false; setError(els.terms, 'err-terms', 'Debés aceptar los Términos y Condiciones.');
+        } else { clearError(els.terms, 'err-terms'); }
+
+        btnSubmit.disabled = !ok;
+        return ok;
+      }
+
+      // Eventos de entrada (con debounce liviano para no molestar)
+      let t; form.addEventListener('input', () => {
+        clearTimeout(t); t = setTimeout(validate, 120);
+      });
+      form.addEventListener('change', validate);
+
+      // Mostrar/Ocultar contraseña
+      pwdToggle?.addEventListener('click', () => {
+        const isText = els.password.type === 'text';
+        els.password.type = isText ? 'password' : 'text';
+        els.password2.type = isText ? 'password' : 'text';
+        pwdToggle.setAttribute('aria-pressed', String(!isText));
+        pwdToggle.textContent = isText ? 'Mostrar' : 'Ocultar';
+        trackEvent('register_toggle_password', { visible: !isText });
+      });
+
+      // Prefill desde URL (para analíticas, ej: ?email=…)
+      (function prefill() {
+        const usp = new URLSearchParams(location.search);
+        if (usp.get('email')) els.email.value = usp.get('email');
+        if (usp.get('name')) els.name.value = usp.get('name');
+        validate();
+      })();
+
+      // Envío simulado (no se envía a servidor)
+      form.addEventListener('submit', (ev) => {
+        ev.preventDefault();
+        if (!validate()) {
+          msgBox.textContent = 'Revisá los campos marcados.';
+          return;
+        }
+        // “persistencia” mínima en localStorage para demo
+        const payload = {
+          name: els.name.value.trim(),
+          email: els.email.value.trim(),
+          country: els.country.value,
+          news: els.news.checked,
+          ts: Date.now()
+        };
+        try { localStorage.setItem('te_reg_user', JSON.stringify(payload)); } catch { }
+
+        // mensaje de éxito accesible
+        result.hidden = false;
+        result.textContent = '¡Listo! Tu cuenta se creó (simulado). Podés continuar con la compra.';
+        msgBox.textContent = '';
+
+        // tracking (luego gtag)
+        trackEvent('register_submit', {
+          news: payload.news ? 'yes' : 'no',
+          country: payload.country
+        });
+
+        // opcional: redirigir a compra después de 1.2s
+        setTimeout(() => { window.location.href = 'compra.html?from=registro'; }, 1200);
+      });
+
+      // primer validado
+      validate();
+    })();
+  </script>
+
+  <noscript>Para una mejor experiencia, activá JavaScript.</noscript>
+  <div id="regModal" class="modal" hidden aria-modal="true" role="dialog" aria-labelledby="regModalTitle"
+    aria-describedby="regModalDesc">
+    <div class="modal__backdrop"></div>
+    <div class="modal__dialog">
+      <h3 id="regModalTitle" class="modal__title">Usuario creado</h3>
+      <p id="regModalDesc" class="modal__desc">Se creó el usuario correctamente. Podés continuar.</p>
+      <div class="modal__actions">
+        <button id="regModalOk" class="btn btn-primary">Aceptar</button>
+      </div>
+    </div>
+  </div>
+
+</body>
+
+</html>

@@ -1,0 +1,85 @@
+.visually-hidden{ position:absolute !important; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
+
+/* contenedor */
+.rooms__inner{ max-width: var(--content-max-width); margin: 0 auto; padding: var(--spacing-2xl) var(--spacing-lg); }
+
+/* grid de salas */
+.rooms-grid{
+  display:grid; gap: var(--spacing-lg);
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  list-style:none; margin:0; padding:0;
+}
+@media (max-width: 991px){ .rooms-grid{ grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 680px){ .rooms-grid{ grid-template-columns: 1fr; } }
+
+.room-card{
+  background: var(--color-surface-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-level-1);
+  display:grid; grid-template-rows: auto 1fr;
+  overflow:hidden;
+  transition: transform var(--animation-duration-fast) var(--animation-curve-primary), box-shadow var(--animation-duration-fast) var(--animation-curve-primary);
+}
+.room-card:hover{ transform: translateY(-2px); box-shadow: var(--shadow-level-2); }
+
+.room-card__media{ margin:0; }
+.room-card__media img{ display:block; width:100%; aspect-ratio: 16/9; object-fit: cover; }
+
+.room-card__body{ padding: var(--spacing-lg); display:flex; flex-direction:column; gap: .75rem; }
+.room-card__header{ margin-bottom: .25rem; }
+.room-card__title{ margin:0 0 .25rem; font-family: var(--font-family-heading); font-size: var(--font-size-xl); }
+.room-card__subtitle{ margin:0; color: var(--color-on-surface-secondary); font-size: var(--font-size-sm); }
+
+.room-specs{ display:grid; grid-template-columns: 1fr; gap: .25rem; margin: .25rem 0 0; }
+.room-specs dt{ font-size: var(--font-size-xs); text-transform: uppercase; letter-spacing: .06em; color: var(--color-on-surface-secondary); }
+.room-specs dd{ margin:0 0 .35rem 0; }
+
+.room-tags{ display:flex; flex-wrap:wrap; gap: .35rem; }
+.room-actions{ display:flex; gap: var(--spacing-sm); margin-top:auto; }
+
+/* servicios y mapa */
+.rooms-services .rooms__inner{ padding-top: 0; }
+.services-grid{
+  display:grid; gap: var(--spacing-md);
+  grid-template-columns: repeat(4, minmax(0,1fr));
+  list-style:none; padding:0; margin: var(--spacing-lg) 0 var(--spacing-2xl);
+}
+.services-grid .service{
+  display:flex; gap:.5rem; align-items:center;
+  background: var(--color-surface-elevated);
+  padding: var(--spacing-md);
+  border:1px solid var(--color-border);
+  border-radius: var(--border-radius-md);
+}
+.services-grid .service svg{ color: var(--color-primary); }
+@media (max-width: 991px){ .services-grid{ grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 600px){ .services-grid{ grid-template-columns: 1fr; } }
+
+/* mini mapa (mock) */
+.rooms-map{
+  display:grid; gap: var(--spacing-md);
+  grid-template-columns: repeat(6, 1fr);
+  background: var(--color-surface-elevated);
+  border:1px solid var(--color-border);
+  border-radius: var(--border-radius-lg);
+  padding: var(--spacing-lg);
+}
+.rooms-map__item{
+  background: color-mix(in srgb, var(--color-primary) 10%, transparent);
+  border:1px solid var(--color-primary);
+  color: var(--color-primary);
+  border-radius: var(--border-radius-md);
+  padding: var(--spacing-md);
+  text-align:center;
+}
+.rooms-map__item--principal{ grid-column: 1 / span 3; }
+.rooms-map__item--intima{ grid-column: 4 / span 2; }
+.rooms-map__item--experimental{ grid-column: 6 / span 1; }
+
+@media (max-width: 680px){
+  .rooms-map{ grid-template-columns: repeat(3, 1fr); }
+  .rooms-map__item--principal{ grid-column: 1 / span 3; }
+  .rooms-map__item--intima{ grid-column: 1 / span 2; }
+  .rooms-map__item--experimental{ grid-column: 3 / span 1; }
+}

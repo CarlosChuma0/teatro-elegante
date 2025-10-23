@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Salas del Teatro — Teatro Elegante</title>
+  <meta name="description" content="Conocé nuestras salas: capacidades, butacas accesibles, escenario y servicios.">
+  <link rel="canonical" href="./salas.html" />
+  <link rel="stylesheet" href="../css/style.css?v=1" />
+  <link rel="stylesheet" href="../css/salas.css?v=1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500&family=Playfair+Display:wght@700&display=swap"
+    rel="stylesheet">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2LDMZM5E3T"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'G-2LDMZM5E3T');
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <!-- NAV (igual que en index) -->
+  <nav class="navigation" id="mainNavigation" role="navigation" aria-label="Navegación principal">
+    <div class="navigation__container">
+      <a href="../index.html" class="navigation__logo" aria-label="Teatro Elegante - Inicio">
+        <svg class="navigation__logo-icon" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"
+          aria-hidden="true" focusable="false">
+          <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Zm11-4v2m0 10v2m0-8v2" />
+        </svg>
+        <span class="navigation__logo-text">Teatro Elegante</span>
+      </a>
+
+      <button class="navigation__toggle" id="navigationToggle" aria-label="Abrir menú de navegación"
+        aria-expanded="false" aria-controls="navigationMenu">
+        <svg class="navigation__toggle-icon navigation__toggle-icon--open" xmlns="http://www.w3.org/2000/svg" width="24"
+          height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M4 5h16M4 12h16M4 19h16" />
+        </svg>
+        <svg class="navigation__toggle-icon navigation__toggle-icon--close" xmlns="http://www.w3.org/2000/svg"
+          width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div class="navigation__menu" id="navigationMenu">
+        <ul class="navigation__list">
+          <li class="navigation__item"><a href="cartelera.html" class="navigation__link"
+              data-track="nav-cartelera">Cartelera<span class="navigation__link-line"></span></a></li>
+          <li class="navigation__item"><a href="salas.html" class="navigation__link" data-track="nav-salas">Salas del
+              Teatro<span class="navigation__link-line"></span></a></li>
+          <li class="navigation__item"><a href="registro.html" class="navigation__link"
+              data-track="nav-registro">Registro<span class="navigation__link-line"></span></a></li>
+          <li class="navigation__item navigation__item--cta">
+            <a href="compra.html" class="btn btn-primary navigation__cta" data-track="nav-comprar">Comprar Entradas</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main">
+    <!-- Intro -->
+    <header class="page-hero">
+      <div class="page-hero__inner">
+        <h1 class="page-title">Salas del Teatro</h1>
+        <p class="page-subtitle">Conocé nuestras salas y elegí la mejor ubicación para tu experiencia.</p>
+      </div>
+    </header>
+
+    <!-- Grid de Salas -->
+    <section class="rooms" aria-labelledby="rooms-title">
+      <div class="rooms__inner">
+        <h2 id="rooms-title" class="visually-hidden">Listado de salas</h2>
+
+        <ul class="rooms-grid" role="list">
+          <!-- Sala Principal -->
+          <li class="room-card" id="sala-principal">
+            <figure class="room-card__media">
+              <img
+                src="https://images.pexels.com/photos/7991491/pexels-photo-7991491.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+                alt="Vista de la Sala Principal" loading="lazy" decoding="async">
+            </figure>
+            <div class="room-card__body">
+              <header class="room-card__header">
+                <h3 class="room-card__title">Sala Principal</h3>
+                <p class="room-card__subtitle">Escenario a la italiana · Acústica optimizada</p>
+              </header>
+              <dl class="room-specs">
+                <div>
+                  <dt>Capacidad</dt>
+                  <dd>450 butacas</dd>
+                </div>
+                <div>
+                  <dt>Accesibilidad</dt>
+                  <dd>8 lugares PMR, aro magnético, accesos nivelados</dd>
+                </div>
+                <div>
+                  <dt>Escenario</dt>
+                  <dd>12m ancho × 9m profundidad · Foso</dd>
+                </div>
+              </dl>
+              <div class="room-tags">
+                <span class="badge">Clásicos</span>
+                <span class="badge">Zarzuela</span>
+                <span class="badge">Conciertos</span>
+              </div>
+              <div class="room-actions">
+                <a class="btn btn-outline" href="cartelera.html?sala=principal" data-track="rooms-filtrar"
+                  data-room="principal">Ver funciones</a>
+                <a class="btn btn-primary" href="compra.html?sala=principal" data-track="rooms-comprar"
+                  data-room="principal">Ver disponibilidad</a>
+              </div>
+            </div>
+          </li>
+
+          <!-- Sala Íntima -->
+          <li class="room-card" id="sala-intima">
+            <figure class="room-card__media">
+              <img
+                src="https://images.pexels.com/photos/12471750/pexels-photo-12471750.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+                alt="Vista de la Sala Íntima" loading="lazy" decoding="async">
+            </figure>
+            <div class="room-card__body">
+              <header class="room-card__header">
+                <h3 class="room-card__title">Sala Íntima</h3>
+                <p class="room-card__subtitle">Formato cercano · Ideal para teatro de cámara</p>
+              </header>
+              <dl class="room-specs">
+                <div>
+                  <dt>Capacidad</dt>
+                  <dd>120 butacas</dd>
+                </div>
+                <div>
+                  <dt>Accesibilidad</dt>
+                  <dd>3 lugares PMR, rampas, baños accesibles</dd>
+                </div>
+                <div>
+                  <dt>Escenario</dt>
+                  <dd>7m ancho × 5m profundidad</dd>
+                </div>
+              </dl>
+              <div class="room-tags">
+                <span class="badge">Dramas</span>
+                <span class="badge">Comedia</span>
+                <span class="badge">Familiar</span>
+              </div>
+              <div class="room-actions">
+                <a class="btn btn-outline" href="cartelera.html?sala=intima" data-track="rooms-filtrar"
+                  data-room="intima">Ver funciones</a>
+                <a class="btn btn-primary" href="compra.html?sala=intima" data-track="rooms-comprar"
+                  data-room="intima">Ver disponibilidad</a>
+              </div>
+            </div>
+          </li>
+
+          <!-- Sala Experimental (opcional de muestra) -->
+          <li class="room-card" id="sala-experimental">
+            <figure class="room-card__media">
+              <img
+                src="https://images.pexels.com/photos/7513421/pexels-photo-7513421.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+                alt="Sala Experimental, espacio flexible" loading="lazy" decoding="async">
+            </figure>
+            <div class="room-card__body">
+              <header class="room-card__header">
+                <h3 class="room-card__title">Sala Experimental</h3>
+                <p class="room-card__subtitle">Espacio polivalente · Montaje flexible</p>
+              </header>
+              <dl class="room-specs">
+                <div>
+                  <dt>Capacidad</dt>
+                  <dd>80 butacas (configurable)</dd>
+                </div>
+                <div>
+                  <dt>Accesibilidad</dt>
+                  <dd>Circulación libre y asientos móviles</dd>
+                </div>
+                <div>
+                  <dt>Escenario</dt>
+                  <dd>Black box · Grid técnico</dd>
+                </div>
+              </dl>
+              <div class="room-tags">
+                <span class="badge">Contemporáneo</span>
+                <span class="badge">Performance</span>
+              </div>
+              <div class="room-actions">
+                <a class="btn btn-outline" href="cartelera.html?sala=intima" data-track="rooms-filtrar"
+                  data-room="experimental">Ver funciones</a>
+                <a class="btn btn-primary" href="compra.html?sala=intima" data-track="rooms-comprar"
+                  data-room="experimental">Ver disponibilidad</a>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Servicios & mapa esquemático (mock) -->
+    <section class="rooms-services" aria-labelledby="rooms-services-title">
+      <div class="rooms__inner">
+        <h2 id="rooms-services-title" class="section-title">Servicios del recinto</h2>
+        <ul class="services-grid" role="list">
+          <li class="service">
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M9 18V5l12-2v13" />
+            </svg>
+            Cafetería y lounge
+          </li>
+          <li class="service">
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M3 3h18v18H3z" />
+            </svg>
+            Guarda-ropa
+          </li>
+          <li class="service">
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M4 7h16M10 11h4m-9 4h14" />
+            </svg>
+            Tienda del teatro
+          </li>
+          <li class="service">
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M3 10h18M8 21V3m8 18V3" />
+            </svg>
+            Señalética accesible
+          </li>
+        </ul>
+
+        <div class="rooms-map" aria-label="Esquema simple de ubicación de salas">
+          <div class="rooms-map__item rooms-map__item--principal">Sala Principal</div>
+          <div class="rooms-map__item rooms-map__item--intima">Sala Íntima</div>
+          <div class="rooms-map__item rooms-map__item--experimental">Experimental</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER (igual que index) -->
+  <footer id="footer-main" class="footer-section">
+    <!-- … pega tu footer del index … -->
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <noscript>Para una mejor experiencia, activá JavaScript.</noscript>
+</body>
+
+</html>

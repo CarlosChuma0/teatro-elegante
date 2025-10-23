@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Comprar Entradas — Teatro Elegante</title>
+  <meta name="description" content="Seleccioná función, butacas y pagá de forma segura.">
+  <link rel="canonical" href="./compra.html" />
+  <link rel="stylesheet" href="../css/style.css?v=1" />
+  <link rel="stylesheet" href="../css/compra.css?v=1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500&family=Playfair+Display:wght@700&display=swap"
+    rel="stylesheet">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2LDMZM5E3T"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'G-2LDMZM5E3T');
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <!-- NAV (igual que el resto) -->
+  <nav class="navigation" id="mainNavigation" role="navigation" aria-label="Navegación principal">
+    <div class="navigation__container">
+      <a href="../index.html" class="navigation__logo" aria-label="Teatro Elegante - Inicio">
+        <svg class="navigation__logo-icon" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"
+          aria-hidden="true">
+          <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Zm11-4v2m0 10v2m0-8v2" />
+        </svg>
+        <span class="navigation__logo-text">Teatro Elegante</span>
+      </a>
+
+      <button class="navigation__toggle" id="navigationToggle" aria-label="Abrir menú de navegación"
+        aria-expanded="false" aria-controls="navigationMenu">
+        <svg class="navigation__toggle-icon navigation__toggle-icon--open" xmlns="http://www.w3.org/2000/svg" width="24"
+          height="24" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M4 5h16M4 12h16M4 19h16" />
+        </svg>
+        <svg class="navigation__toggle-icon navigation__toggle-icon--close" xmlns="http://www.w3.org/2000/svg"
+          width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div class="navigation__menu" id="navigationMenu">
+        <ul class="navigation__list">
+          <li class="navigation__item"><a href="cartelera.html" class="navigation__link"
+              data-track="nav-cartelera">Cartelera<span class="navigation__link-line"></span></a></li>
+          <li class="navigation__item"><a href="salas.html" class="navigation__link" data-track="nav-salas">Salas del
+              Teatro<span class="navigation__link-line"></span></a></li>
+          <li class="navigation__item"><a href="registro.html" class="navigation__link"
+              data-track="nav-registro">Registro<span class="navigation__link-line"></span></a></li>
+          <li class="navigation__item navigation__item--cta">
+            <a href="compra.html" class="btn btn-primary navigation__cta" data-track="nav-comprar">Comprar Entradas</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main">
+    <header class="page-hero">
+      <div class="page-hero__inner">
+        <h1 class="page-title">Comprar entradas</h1>
+        <p class="page-subtitle">Seleccioná la función y completá el pago. Debés estar registrado.</p>
+      </div>
+    </header>
+
+    <section class="checkout" aria-labelledby="checkout-title">
+      <div class="checkout__inner">
+        <h2 id="checkout-title" class="visually-hidden">Flujo de compra</h2>
+
+        <div class="checkout__layout">
+          <!-- Formulario -->
+          <form id="checkoutForm" class="checkout-form" novalidate>
+            <!-- Paso 0: usuario -->
+            <div class="panel">
+              <h3 class="panel__title">Tu cuenta</h3>
+              <div class="panel__body user-summary">
+                <p><strong id="userName">—</strong> · <span id="userEmail">—</span></p>
+                <p class="user-summary__note">Si no sos vos, <a href="#" id="logoutLink" class="link"
+                    data-track="checkout-logout">cerrá sesión</a> y registrate nuevamente.</p>
+              </div>
+            </div>
+
+            <!-- Paso 1: función -->
+            <div class="panel">
+              <h3 class="panel__title">Seleccioná función</h3>
+              <div class="panel__body grid-2">
+                <label class="field">
+                  <span class="field__label">Obra</span>
+                  <select id="show" name="show" class="field__control" required data-track="checkout-show">
+                    <option value="">Elegí…</option>
+                    <option value="penumbra">La Casa en Penumbra</option>
+                    <option value="zarzuela">Noches de Zarzuela</option>
+                    <option value="modernos">Humor en Tiempos Modernos</option>
+                    <option value="lia">El Viaje de Lía</option>
+                    <option value="monologos">Ciclo de Monólogos</option>
+                  </select>
+                  <p class="field__error" id="err-show"></p>
+                </label>
+
+                <label class="field">
+                  <span class="field__label">Sala</span>
+                  <select id="room" name="room" class="field__control" required data-track="checkout-room">
+                    <option value="">Elegí…</option>
+                    <option value="principal">Sala Principal</option>
+                    <option value="intima">Sala Íntima</option>
+                  </select>
+                  <p class="field__error" id="err-room"></p>
+                </label>
+
+                <label class="field">
+                  <span class="field__label">Fecha</span>
+                  <input id="date" name="date" type="date" class="field__control" required data-track="checkout-date">
+                  <p class="field__error" id="err-date"></p>
+                </label>
+
+                <label class="field">
+                  <span class="field__label">Horario</span>
+                  <select id="time" name="time" class="field__control" required data-track="checkout-time">
+                    <option value="">Elegí…</option>
+                    <option>18:00</option>
+                    <option>19:30</option>
+                    <option>20:00</option>
+                    <option>22:00</option>
+                  </select>
+                  <p class="field__error" id="err-time"></p>
+                </label>
+              </div>
+            </div>
+
+            <!-- Paso 2: entradas -->
+            <div class="panel">
+              <h3 class="panel__title">Entradas</h3>
+              <div class="panel__body grid-3">
+                <label class="field">
+                  <span class="field__label">Tipo de butaca</span>
+                  <select id="seat" name="seat" class="field__control" required data-track="checkout-seat">
+                    <option value="">Elegí…</option>
+                    <option value="platea">Platea</option>
+                    <option value="palco">Palco</option>
+                    <option value="paraíso">Paraíso</option>
+                  </select>
+                  <p class="field__error" id="err-seat"></p>
+                </label>
+
+                <label class="field">
+                  <span class="field__label">Cantidad</span>
+                  <input id="qty" name="qty" type="number" min="1" max="10" step="1" value="1" class="field__control"
+                    required data-track="checkout-qty">
+                  <p class="field__error" id="err-qty"></p>
+                </label>
+
+                <label class="field">
+                  <span class="field__label">Accesibilidad (opcional)</span>
+                  <select id="access" name="access" class="field__control" data-track="checkout-access">
+                    <option value="">Ninguna</option>
+                    <option value="pmr">Plaza PMR</option>
+                    <option value="aro">Aro magnético</option>
+                    <option value="int">Intérprete de señas</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+
+            <!-- Paso 3: pago -->
+            <div class="panel">
+              <h3 class="panel__title">Pago</h3>
+              <div class="panel__body grid-2">
+                <label class="field">
+                  <span class="field__label">Titular de la tarjeta</span>
+                  <input id="ccName" name="ccName" type="text" class="field__control" autocomplete="cc-name" required
+                    data-track="checkout-ccname">
+                  <p class="field__error" id="err-ccName"></p>
+                </label>
+
+                <label class="field">
+                  <span class="field__label">Número</span>
+                  <input id="ccNum" name="ccNum" type="text" inputmode="numeric" maxlength="19" class="field__control"
+                    placeholder="xxxx xxxx xxxx xxxx" autocomplete="cc-number" required data-track="checkout-ccnum">
+                  <p class="field__error" id="err-ccNum"></p>
+                </label>
+
+                <label class="field">
+                  <span class="field__label">Vencimiento</span>
+                  <input id="ccExp" name="ccExp" type="text" inputmode="numeric" maxlength="5" class="field__control"
+                    placeholder="MM/AA" autocomplete="cc-exp" required data-track="checkout-ccexp">
+                  <p class="field__error" id="err-ccExp"></p>
+                </label>
+
+                <label class="field">
+                  <span class="field__label">CVC</span>
+                  <input id="ccCvc" name="ccCvc" type="password" inputmode="numeric" maxlength="4"
+                    class="field__control" placeholder="•••" autocomplete="cc-csc" required data-track="checkout-cccvc">
+                  <p class="field__error" id="err-ccCvc"></p>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" data-track="checkout-submit">Pagar y confirmar</button>
+              <p class="fineprint">Pago simulado para demo. No se procesa información real.</p>
+            </div>
+
+            <div class="checkout-result" id="checkoutResult" role="alert" hidden></div>
+          </form>
+
+          <!-- Resumen -->
+          <aside class="summary" aria-label="Resumen de la compra">
+            <div class="summary__box">
+              <h3 class="summary__title">Resumen</h3>
+              <dl class="summary__list">
+                <div>
+                  <dt>Obra</dt>
+                  <dd id="sumShow">—</dd>
+                </div>
+                <div>
+                  <dt>Sala</dt>
+                  <dd id="sumRoom">—</dd>
+                </div>
+                <div>
+                  <dt>Fecha</dt>
+                  <dd id="sumDate">—</dd>
+                </div>
+                <div>
+                  <dt>Hora</dt>
+                  <dd id="sumTime">—</dd>
+                </div>
+                <div>
+                  <dt>Butacas</dt>
+                  <dd id="sumSeat">—</dd>
+                </div>
+                <div>
+                  <dt>Cantidad</dt>
+                  <dd id="sumQty">—</dd>
+                </div>
+                <div>
+                  <dt>Subtotal</dt>
+                  <dd id="sumSubtotal">—</dd>
+                </div>
+                <div>
+                  <dt>Cargos</dt>
+                  <dd id="sumFees">—</dd>
+                </div>
+                <div class="summary__total">
+                  <dt>Total</dt>
+                  <dd id="sumTotal">—</dd>
+                </div>
+              </dl>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer id="footer-main" class="footer-section">
+    <!-- … pega tu footer del index … -->
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script>
+    // ============================
+    // Compra: login obligatorio + checkout simulado
+    // ============================
+    (function () {
+      // 0) Chequeo de registro (login “local”)
+      const raw = localStorage.getItem('te_reg_user');
+      if (!raw) {
+        // No registrado: redirige al registro con retorno
+        const backTo = encodeURIComponent(location.pathname + location.search);
+        location.href = 'registro.html?from=compra&reason=must_login&return=' + backTo;
+        return;
+      }
+      const user = JSON.parse(raw || '{}');
+
+      // 1) Pintar cabecera de usuario
+      const userName = document.getElementById('userName');
+      const userEmail = document.getElementById('userEmail');
+      if (userName) userName.textContent = user.name || 'Usuario';
+      if (userEmail) userEmail.textContent = user.email || '';
+
+      // 2) Cerrar “sesión” (borra localStorage)
+      document.getElementById('logoutLink')?.addEventListener('click', (e) => {
+        e.preventDefault();
+        localStorage.removeItem('te_reg_user');
+        location.href = 'registro.html?from=logout';
+      });
+
+      // 3) Prefill desde URL (?show=...&sala=...&date=...&time=...)
+      const usp = new URLSearchParams(location.search);
+      const show = usp.get('show') || '';
+      const sala = usp.get('sala') || '';
+      const preDate = usp.get('date') || '';
+      const preTime = usp.get('time') || '';
+
+      const $ = (id) => document.getElementById(id);
+      const els = {
+        show: $('show'), room: $('room'), date: $('date'), time: $('time'),
+        seat: $('seat'), qty: $('qty'), access: $('access'),
+        ccName: $('ccName'), ccNum: $('ccNum'), ccExp: $('ccExp'), ccCvc: $('ccCvc')
+      };
+
+      if (els.show && show) els.show.value = show;
+      if (els.room && sala) els.room.value = sala;
+      if (els.date && preDate) els.date.value = preDate;
+      if (els.time && preTime) els.time.value = preTime;
+
+      // 4) Reglas de precios simples por tipo de butaca
+      const PRICES = { platea: 18000, palco: 24000, 'paraíso': 12000 };
+      const FEE_RATE = 0.12; // 12% cargos
+
+      // 5) Resumen
+      const sum = {
+        show: $('sumShow'), room: $('sumRoom'), date: $('sumDate'), time: $('sumTime'),
+        seat: $('sumSeat'), qty: $('sumQty'), subtotal: $('sumSubtotal'),
+        fees: $('sumFees'), total: $('sumTotal')
+      };
+
+      function format(n) {
+        return new Intl.NumberFormat('es-AR', {
+          style: 'currency', currency: 'ARS',
+          minimumFractionDigits: 0
+        }).format(n);
+      }
+
+      const SHOW_LABELS = {
+        penumbra: 'La Casa en Penumbra',
+        zarzuela: 'Noches de Zarzuela',
+        modernos: 'Humor en Tiempos Modernos',
+        lia: 'El Viaje de Lía',
+        monologos: 'Ciclo de Monólogos'
+      };
+      const ROOM_LABELS = { principal: 'Sala Principal', intima: 'Sala Íntima' };
+
+      function updateSummary() {
+        const showVal = els.show.value, roomVal = els.room.value, seatVal = els.seat.value;
+        const qtyVal = Math.max(1, parseInt(els.qty.value || '1', 10));
+        const price = PRICES[seatVal] || 0;
+        const subtotal = price * qtyVal;
+        const fees = Math.round(subtotal * FEE_RATE);
+        const total = subtotal + fees;
+
+        sum.show.textContent = SHOW_LABELS[showVal] || '—';
+        sum.room.textContent = ROOM_LABELS[roomVal] || '—';
+        sum.date.textContent = els.date.value || '—';
+        sum.time.textContent = els.time.value || '—';
+        sum.seat.textContent = seatVal ? seatVal[0].toUpperCase() + seatVal.slice(1) : '—';
+        sum.qty.textContent = qtyVal;
+        sum.subtotal.textContent = subtotal ? format(subtotal) : '—';
+        sum.fees.textContent = subtotal ? format(fees) : '—';
+        sum.total.textContent = subtotal ? format(total) : '—';
+      }
+
+      ['change', 'input'].forEach(evt => {
+        document.getElementById('checkoutForm')?.addEventListener(evt, updateSummary);
+      });
+      updateSummary();
+
+      // 6) Helpers de validación simple
+      function setErr(id, msg) {
+        const el = document.getElementById('err-' + id);
+        const input = els[id];
+        if (msg) { el.textContent = msg; input?.setAttribute('aria-invalid', 'true'); }
+        else { el.textContent = ''; input?.removeAttribute('aria-invalid'); }
+      }
+
+      function validate() {
+        let ok = true;
+        if (!els.show.value) { ok = false; setErr('show', 'Elegí la obra.'); } else setErr('show');
+        if (!els.room.value) { ok = false; setErr('room', 'Elegí la sala.'); } else setErr('room');
+        if (!els.date.value) { ok = false; setErr('date', 'Elegí la fecha.'); } else setErr('date');
+        if (!els.time.value) { ok = false; setErr('time', 'Elegí el horario.'); } else setErr('time');
+        if (!els.seat.value) { ok = false; setErr('seat', 'Elegí el tipo de butaca.'); } else setErr('seat');
+        const q = parseInt(els.qty.value || '0', 10);
+        if (!q || q < 1) { ok = false; setErr('qty', 'Indicá la cantidad.'); } else setErr('qty');
+
+        // pago simulado (validación muy ligera)
+        if (!els.ccName.value.trim()) { ok = false; setErr('ccName', 'Ingresá el titular.'); } else setErr('ccName');
+        if (!/^\d[\d\s]{11,18}$/.test(els.ccNum.value)) { ok = false; setErr('ccNum', 'Ingresá un número válido.'); } else setErr('ccNum');
+        if (!/^\d{2}\/\d{2}$/.test(els.ccExp.value)) { ok = false; setErr('ccExp', 'Formato MM/AA.'); } else setErr('ccExp');
+        if (!/^\d{3,4}$/.test(els.ccCvc.value)) { ok = false; setErr('ccCvc', '3 o 4 dígitos.'); } else setErr('ccCvc');
+        return ok;
+      }
+
+      // 7) Formateo ligero de tarjeta
+      els.ccNum.addEventListener('input', () => {
+        let v = els.ccNum.value.replace(/\D/g, '').slice(0, 16);
+        els.ccNum.value = v.replace(/(\d{4})(?=\d)/g, '$1 ');
+      });
+      els.ccExp.addEventListener('input', () => {
+        let v = els.ccExp.value.replace(/\D/g, '').slice(0, 4);
+        if (v.length >= 3) v = v.slice(0, 2) + '/' + v.slice(2);
+        els.ccExp.value = v;
+      });
+
+      // 8) Submit (simulado)
+      const form = document.getElementById('checkoutForm');
+      const result = document.getElementById('checkoutResult');
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!validate()) return;
+
+        // “Guardar” orden local para demo/analíticas
+        const order = {
+          user: { name: user.name, email: user.email },
+          show: els.show.value, room: els.room.value, date: els.date.value, time: els.time.value,
+          seat: els.seat.value, qty: parseInt(els.qty.value, 10),
+          access: els.access.value || null,
+          total: sum.total.textContent,
+          ts: Date.now()
+        };
+        try { localStorage.setItem('te_last_order', JSON.stringify(order)); } catch { }
+
+        // Mensaje de éxito
+        result.hidden = false;
+        result.textContent = '¡Listo! Tu compra fue confirmada (simulada). Recibirás un email de confirmación.';
+        trackEvent('checkout_submit', { show: order.show, room: order.room });
+
+        // Redirigí a una “confirmación” (opcional) o quedate aquí
+        setTimeout(() => { location.href = '../index.html?ok=1'; }, 1200);
+      });
+
+    })();
+  </script>
+  <noscript>Para una mejor experiencia, activá JavaScript.</noscript>
+</body>
+
+</html>
